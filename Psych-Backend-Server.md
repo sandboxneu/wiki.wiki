@@ -20,7 +20,10 @@ echo ‘post-receive: npm install…’
 
 npm install \
 && echo ‘post-receive: → done.’ \
-&& (pm2 delete psych-backend-by-githook || true) \
-&& NODE_ENV=production FILEDIR=/var/www/psych-backend/files pm2 start npm --name psych-backend-by-githook -- start \
+&& (pm2 delete /psych-backend-by-githook.*/ || true) \
+&& NODE_ENV=production PORT=3000 FILEDIR=/var/www/psych-backend/files0 pm2 start npm --name psych-backend-by-githook0 -- start \
+&& NODE_ENV=production PORT=3001 FILEDIR=/var/www/psych-backend/files1 pm2 start npm --name psych-backend-by-githook1 -- start \
+&& NODE_ENV=production PORT=3002 FILEDIR=/var/www/psych-backend/files2 pm2 start npm --name psych-backend-by-githook2 -- start \
+&& NODE_ENV=production PORT=3003 FILEDIR=/var/www/psych-backend/files3 pm2 start npm --name psych-backend-by-githook3 -- start \
 && echo ‘post-receive: app started successfully with pm2.
 ```
